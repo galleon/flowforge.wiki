@@ -1,1 +1,11 @@
-Welcome to the flowforge wiki!
+# Flowforge wiki
+
+Flowforge is a web platform to register services (local or remote), assemble them into typed workflows, and run them. The reference documentation lives in the repository:
+
+- [README](https://github.com/galleon/flowforge#readme): what Flowforge is, quick start, using the UI
+- [Administrator guide](https://github.com/galleon/flowforge/blob/main/docs/admin-guide.md): installation, configuration, models, production
+- [Service contract](https://github.com/galleon/flowforge/blob/main/docs/service-contract.md): writing services, adapters (REST/OpenAPI, MCP), data mapping
+
+## Demos, step by step
+
+- [Supplier invoice to Odoo](Demo-Supplier-invoice-to-Odoo): a PDF invoice arrives on a webhook, its fields are extracted against a schema (Docling + gemma4), the vendor is checked in Odoo through MCP, then a draft vendor bill is created, or an LLM drafts an exception alert for Finance.
