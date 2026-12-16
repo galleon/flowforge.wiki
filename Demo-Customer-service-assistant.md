@@ -9,19 +9,25 @@ The same assistant then becomes a **chat for a website**, with the same tools an
 
 The demo's files are in [`demos/customer-service`](https://github.com/galleon/flowforge/tree/main/demos/customer-service) in the repository. Its README is the short run sheet, and `flowforge/setup_flowforge.py` builds everything below in one go. This page shows how it is built.
 
-```
-            ┌──────────── Flowforge ─────────────────────────────────────────────────────────┐
- message ──▶│ webhook ─▶ lookup ─┬─▶ agent ─────────▶ review ─────────▶ send                   │
- (JSON)     │           (orders  │   (gemma4; tools:  (a person edits   (odoo.post_message:    │
-            │            by      │    return, credit   and approves     the reply, e-mailed    │
-            │            e-mail) │    note, reschedule  the reply)      to the customer)       │
-            │                    │    wait for approval)                                       │
-            │                    └─▶ unknown (llm: who are you?)                               │
-            └───────┬────────────────────────────────────────────────┬──────────────────────────┘
-                    │ REST (bearer token)                             │ MCP (bearer token)
-        ┌───────────▼── Flowforge host ──┐             ┌──────────────▼── laptop ──────────────┐
-        │ cs-tools (this demo) ──────────┼── XML-RPC ─▶│ Odoo 19 (Sales, Inventory, Invoicing) │
-        └────────────────────────────────┘             └───────────────────────────────────────┘
+```mermaid
+flowchart LR
+  msg(["Customer message<br/>JSON on a webhook"])
+  subgraph FF["Flowforge"]
+    lookup["<b>lookup</b><br/>orders by e-mail"]
+    agent["<b>agent</b> · gemma4<br/>return, credit note, reschedule:<br/>each waits for approval"]
+    review["<b>review</b><br/>a person edits<br/>and approves the reply"]
+    send["<b>send</b><br/>odoo.post_message"]
+    unknown["<b>unknown</b><br/>llm: who are you?"]
+  end
+  tools["<b>cs-tools</b><br/>this demo, Flowforge host"]
+  odoo[("Odoo 19, laptop<br/>Sales, Inventory, Invoicing")]
+  msg --> lookup
+  lookup -- known --> agent --> review --> send
+  lookup -- unknown sender --> unknown
+  lookup -. "REST, bearer token" .-> tools
+  agent -.-> tools
+  tools -- "XML-RPC" --> odoo
+  send -. "MCP, bearer token" .-> odoo
 ```
 
 **Contents**

@@ -4,19 +4,32 @@ The point of the demo is the part that makes this safe to open to every employee
 
 The demo's files are in [`demos/coworker-assistant`](https://github.com/galleon/flowforge/tree/main/demos/coworker-assistant) in the repository. Its README is the short run sheet, and `flowforge/setup_flowforge.py` builds everything below in one go. This page shows how it is built.
 
-```
-            ┌──────────── Flowforge ─────────────────────────────────────────────────────────┐
- Chat ─────▶│ coworker-assistant: agent (gemma4)                                              │
- (signed-in │   rag-search ───────────▶ northwind-handbook  ◀── coworker-handbook:             │
-  employee) │   hr.my_profile       ┐                          docling (OCR) ─▶ rag-ingest     │
-            │   hr.my_time_off      ├─ employee_email = the signed-in user, set by the platform│
-            │   hr.request_time_off ┘                                                        │
-            │   hr.colleagues                                                                 │
-            └───────┬────────────────────────────────────────────────────────────────────────┘
-                    │ REST (bearer token)
-        ┌───────────▼── Flowforge host ──┐             ┌───────────── laptop ──────────────────┐
-        │ hr-tools (this demo) ──────────┼── XML-RPC ─▶│ Odoo 19 (Employees, Time Off)         │
-        └────────────────────────────────┘             └───────────────────────────────────────┘
+```mermaid
+flowchart LR
+  user(["Employee in Chat<br/>(signed in)"])
+  subgraph FF["Flowforge"]
+    agent["<b>coworker-assistant</b><br/>agent · gemma4"]
+    search["rag-search"]
+    coll[("northwind-handbook<br/>collection")]
+    idx["<b>coworker-handbook</b><br/>Docling (OCR) →<br/>rag-ingest (embedgemma2)"]
+    subgraph HR["employee_email set by the platform"]
+      note["= the signed-in user"]:::hint
+    prof["hr.my_profile"]
+      tio["hr.my_time_off"]
+      req["hr.request_time_off"]
+    end
+    col["hr.colleagues"]
+  end
+  svc["<b>hr-tools</b><br/>this demo, Flowforge host"]
+  odoo[("Odoo 19, laptop<br/>Employees, Time Off")]
+  user --> agent
+  agent --> search --> coll
+  idx --> coll
+  agent --> prof & tio & req & col
+  HR -- "REST, bearer token" --> svc
+  col --> svc
+  svc -- "XML-RPC" --> odoo
+  classDef hint fill:none,stroke:none,font-style:italic
 ```
 
 **Contents**

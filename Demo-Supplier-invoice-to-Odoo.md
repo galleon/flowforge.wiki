@@ -2,17 +2,25 @@ This guide builds, step by step in the Flowforge UI, a workflow that takes a sup
 
 Everything it uses in Flowforge is generic: the `extract` service, the `mcp` adapter, `when` conditions and webhook triggers. Nothing in Flowforge is specific to invoices or to Odoo. The demo's files are in [`demos/invoice-to-odoo`](https://github.com/galleon/flowforge/tree/main/demos/invoice-to-odoo) in the repository. Its README is the short run sheet; this page explains how the workflow is built.
 
-```
-            ┌──────────── Flowforge ───────────────────────────────────────────────────┐
- invoice ──▶│ webhook ─▶ read ─▶ vendor ─┬─▶ dup ─▶ bill ─▶ note                       │
-  (PDF)     │          (extract:  (approved?) │  (already   (create    (chatter)          │
-            │           Docling +             │   booked?)   draft bill)                  │
-            │           gemma4)               └─▶ known ─▶ alert (gemma4) ─▶ run outputs  │
-            └──────────────────────────────┬──────────────────────────────────────────────┘
-                                           │ MCP over HTTP (Bearer token)
-                         ┌─────────────────▼── Linux laptop ────────┐
-                         │ mcp-gateway ─▶ odoo-mcp ─▶ Odoo 19 ─▶ db │
-                         └──────────────────────────────────────────┘
+```mermaid
+flowchart LR
+  inv(["Invoice PDF<br/>on a webhook"])
+  subgraph FF["Flowforge"]
+    read["<b>read</b><br/>extract: Docling + gemma4,<br/>JSON Schema"]
+    vendor{"<b>vendor</b><br/>approved supplier?"}
+    dup{"<b>dup</b><br/>already booked?"}
+    bill["<b>bill</b><br/>draft vendor bill"]
+    note["<b>note</b><br/>in the bill's chatter"]
+    known["<b>known</b><br/>what Odoo knows<br/>of the vendor"]
+    alert["<b>alert</b> · gemma4<br/>message for Finance"]
+  end
+  subgraph LAP["Linux laptop"]
+    gw["mcp-gateway"] --> mcp["odoo-mcp"] --> odoo[("Odoo 19")]
+  end
+  inv --> read --> vendor
+  vendor -- yes --> dup -- no --> bill --> note
+  vendor -- no --> known --> alert
+  FF -. "MCP, bearer token" .-> gw
 ```
 
 **Contents**
