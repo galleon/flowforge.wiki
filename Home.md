@@ -9,3 +9,4 @@ Flowforge is a web platform to register services (local or remote), assemble the
 ## Demos, step by step
 
 - [Supplier invoice to Odoo](Demo-Supplier-invoice-to-Odoo): a PDF invoice arrives on a webhook, its fields are extracted against a schema (Docling + gemma4), the vendor is checked in Odoo through MCP, then a draft vendor bill is created, or an LLM drafts an exception alert for Finance.
+- [Coworker assistant](Demo-Coworker-assistant): an assistant in Chat for a company's employees. It answers from the handbook (PDFs, a scan, Word, English and Arabic; Docling and EmbeddingGemma) with citations, and from each employee's own time off in Odoo, scoped to the signed-in person by the platform; it requests time off once they confirm.
