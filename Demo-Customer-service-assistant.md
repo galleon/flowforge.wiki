@@ -342,7 +342,7 @@ With gemma4: 12/12 on all five checks (December 2026), about a minute in all. It
 - **Status lines, not dates.** The lookup says "delivered 44 days ago: return period over" for each order, rather than dates for the model to compare.
 - **The tools enforce the policy too**: the return window, quantities, deliveries gone. Neither the model nor a hurried approver can push a wrong action through.
 - **The message is data.** Between `<<<` and `>>>`, and named as data in the rules: the injection message gets nothing.
-- **Say what to write, not what to avoid.** A reply once told a customer that an approved return was "pending approval". A rule saying "never say it is waiting for approval" made it more frequent, since it put the word in front of the model. A rule describing the reply (what was done, then the customer's next step) gave 20 clean replies out of 20.
+- **Say what to write, not what to avoid.** A reply once told a customer that an approved return was "pending approval". A rule saying "never say it is waiting for approval" did worse (1 reply in 20, against none before): it put the word in front of the model. A rule describing the reply (what was done, then the customer's next step) gave 20 clean replies out of 20.
 
 **Variations**
 
